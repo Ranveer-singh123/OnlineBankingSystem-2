@@ -1,0 +1,306 @@
+﻿@model List<OnlineBankingSystem.Controllers.AddressChangeRequestViewModel>
+
+@{
+    ViewData["Title"] = "Address Change Request";
+}
+
+<div class="container py-5">
+
+    <!-- ============================================
+         PAGE HEADER
+    ============================================= -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="fw-bold">
+                🏠 Address Change Request
+            </h1>
+
+            <p class="text-muted mb-0">
+                Submit a request to change your registered address.
+            </p>
+        </div>
+
+        <a asp-controller="Dashboard"
+           asp-action="Index"
+           class="btn btn-outline-primary">
+            ← Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- ============================================
+         SUCCESS MESSAGE
+    ============================================= -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <strong>Success!</strong>
+            @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+
+    <!-- ============================================
+         ERROR MESSAGE
+    ============================================= -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+
+            <strong>Error!</strong>
+            @TempData["ErrorMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
+
+    <!-- ============================================
+         NEW ADDRESS FORM
+    ============================================= -->
+    <div class="card shadow-sm mb-5">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4 class="mb-0">
+                Submit New Address
+            </h4>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <form asp-controller="Dashboard"
+                  asp-action="SubmitAddressChangeRequest"
+                  method="post">
+
+                <!-- Account Number -->
+                <input type="hidden"
+                       name="accountNumber"
+                       value="@ViewBag.AccountNumber" />
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Account Number
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           value="@ViewBag.AccountNumber"
+                           readonly />
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label for="newAddress"
+                           class="form-label fw-semibold">
+
+                        New Address
+
+                    </label>
+
+                    <textarea id="newAddress"
+                              name="newAddress"
+                              class="form-control"
+                              rows="4"
+                              maxlength="500"
+                              placeholder="Enter your complete new address..."
+                              required></textarea>
+
+                    <div class="form-text">
+                        Maximum 500 characters.
+                    </div>
+
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    🏠 Submit Address Change Request
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================================
+         REQUEST HISTORY
+    ============================================= -->
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+
+            <h4 class="mb-0">
+                📋 My Address Change Requests
+            </h4>
+
+        </div>
+
+
+        <div class="card-body">
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>
+                                    Request ID
+                                </th>
+
+                                <th>
+                                    Account Number
+                                </th>
+
+                                <th>
+                                    Current Address
+                                </th>
+
+                                <th>
+                                    New Address
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Request Date
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            @foreach (var request in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            #@request.Id
+                                        </strong>
+                                    </td>
+
+
+                                    <td>
+                                        @request.AccountNumber
+                                    </td>
+
+
+                                    <td>
+                                        @request.CurrentAddress
+                                    </td>
+
+
+                                    <td>
+                                        @request.NewAddress
+                                    </td>
+
+
+                                    <td>
+
+                                        @if (request.Status == "Pending")
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+                                        }
+                                        else if (request.Status == "Approved")
+                                        {
+                                            <span class="badge bg-success">
+                                                Approved
+                                            </span>
+                                        }
+                                        else if (request.Status == "Rejected")
+                                        {
+                                            <span class="badge bg-danger">
+                                                Rejected
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @request.Status
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <td>
+                                        @request.RequestDate
+                                        .ToLocalTime()
+                                        .ToString(
+                                        "dd MMM yyyy, hh:mm tt")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+
+                    <div style="font-size:50px;">
+                        🏠
+                    </div>
+
+                    <h4 class="fw-bold mt-3">
+                        No Address Change Requests
+                    </h4>
+
+                    <p class="text-muted">
+                        You have not submitted any address
+                        change requests yet.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

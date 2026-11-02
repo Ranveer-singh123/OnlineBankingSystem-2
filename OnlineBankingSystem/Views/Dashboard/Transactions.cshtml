@@ -1,0 +1,187 @@
+﻿@model List<OnlineBankingSystem.Controllers.TransactionViewModel>
+
+@{
+    ViewData["Title"] = "Transaction History";
+}
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
+
+        <div>
+            <h1 class="fw-bold">
+                Transaction History
+            </h1>
+
+            <p class="text-muted mb-0">
+                Account:
+                <strong>@ViewBag.AccountNumber</strong>
+            </p>
+        </div>
+
+        <a asp-controller="Dashboard"
+           asp-action="AccountDetails"
+           asp-route-accountNumber="@ViewBag.AccountNumber"
+           class="btn btn-outline-primary">
+            ← Back to Account
+        </a>
+
+    </div>
+
+
+    <!-- Error Message -->
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
+
+    <!-- Transaction Card -->
+    <div class="card shadow-sm">
+
+        <div class="card-body p-0">
+
+            @if (Model.Count == 0)
+            {
+                <!-- No Transactions -->
+                <div class="text-center p-5">
+
+                    <div style="font-size:50px;">
+                        📋
+                    </div>
+
+                    <h4 class="fw-bold mt-3">
+                        No Transactions Found
+                    </h4>
+
+                    <p class="text-muted">
+                        There are no transactions
+                        for this account yet.
+                    </p>
+
+                </div>
+            }
+            else
+            {
+                <!-- Transaction Table -->
+                <div class="table-responsive">
+
+                    <table class="table table-hover
+                        align-middle mb-0">
+
+                        <thead class="table-light">
+
+                            <tr>
+                                <th class="px-4">
+                                    Date & Time
+                                </th>
+
+                                <th>
+                                    Transaction Type
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Balance After
+                                </th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            @foreach (var transaction in Model)
+                            {
+                                var formattedDate = transaction.TransactionDate
+                                    .ToLocalTime()
+                                    .ToString("dd MMM yyyy, hh:mm tt");
+
+                                <tr>
+
+                                    <!-- Date & Time -->
+                                    <td class="px-4">
+                                        @formattedDate
+                                    </td>
+
+                                    <!-- Transaction Type -->
+                                    <td>
+
+                                        @if (transaction.TransactionType == "Deposit")
+                                        {
+                                            <span class="badge bg-success">
+                                                💰 Deposit
+                                            </span>
+                                        }
+                                        else if (transaction.TransactionType == "Withdrawal")
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                💸 Withdrawal
+                                            </span>
+                                        }
+                                        else if (transaction.TransactionType == "Withdraw")
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                💸 Withdraw
+                                            </span>
+                                        }
+                                        else if (transaction.TransactionType == "Transfer Debit")
+                                        {
+                                            <span class="badge bg-danger">
+                                                ↗ Transfer Debit
+                                            </span>
+                                        }
+                                        else if (transaction.TransactionType == "Transfer Credit")
+                                        {
+                                            <span class="badge bg-success">
+                                                ↙ Transfer Credit
+                                            </span>
+                                        }
+                                        else if (transaction.TransactionType == "Transfer Sent")
+                                        {
+                                            <span class="badge bg-danger">
+                                                ↗ Transfer Sent
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-primary">
+                                                @transaction.TransactionType
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <!-- Amount -->
+                                    <td class="fw-semibold">
+                                        Rs. @transaction.Amount.ToString("N2")
+                                    </td>
+
+                                    <!-- Balance After -->
+                                    <td>
+                                        Rs. @transaction.BalanceAfterTransaction.ToString("N2")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+

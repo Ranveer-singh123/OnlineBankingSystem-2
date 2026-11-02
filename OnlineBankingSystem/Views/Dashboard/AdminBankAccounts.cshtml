@@ -1,0 +1,247 @@
+﻿
+@model IEnumerable<OnlineBankingSystem.Models.AdminBankAccountViewModel>
+
+@{
+    ViewData["Title"] = "Manage Bank Accounts";
+}
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">🏦 Manage Bank Accounts</h1>
+            <p class="text-muted mb-0">
+                Search, filter and manage registered bank accounts.
+            </p>
+        </div>
+
+        <a asp-controller="Dashboard"
+           asp-action="AdminDashboard"
+           class="btn btn-outline-primary">
+            ← Admin Dashboard
+        </a>
+    </div>
+
+    <!-- Error Message -->
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
+    <!-- Search and Filter Form -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <form asp-controller="Dashboard"
+                  asp-action="AdminBankAccounts"
+                  method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- Search Account -->
+                    <div class="col-md-5">
+                        <label for="search" class="form-label fw-semibold">
+                            Search Account
+                        </label>
+
+                        <input type="text"
+                               id="search"
+                               name="search"
+                               value="@ViewBag.Search"
+                               class="form-control"
+                               placeholder="Account number or customer name" />
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="col-md-3">
+                        <label for="status" class="form-label fw-semibold">
+                            Account Status
+                        </label>
+
+                        <select id="status"
+                                name="status"
+                                class="form-select">
+
+                            @if ((string?)ViewBag.Status == "All")
+                            {
+                                <option value="All" selected>All Accounts</option>
+                            }
+                            else
+                            {
+                                <option value="All">All Accounts</option>
+                            }
+
+                            @if ((string?)ViewBag.Status == "Active")
+                            {
+                                <option value="Active" selected>Active</option>
+                            }
+                            else
+                            {
+                                <option value="Active">Active</option>
+                            }
+
+                            @if ((string?)ViewBag.Status == "Inactive")
+                            {
+                                <option value="Inactive" selected>Inactive</option>
+                            }
+                            else
+                            {
+                                <option value="Inactive">Inactive</option>
+                            }
+
+                        </select>
+                    </div>
+
+                    <!-- Sorting -->
+                    <div class="col-md-2">
+                        <label for="sortBy" class="form-label fw-semibold">
+                            Sort By
+                        </label>
+
+                        <select id="sortBy"
+                                name="sortBy"
+                                class="form-select">
+
+                            @if ((string?)ViewBag.SortBy == "balance")
+                            {
+                                <option value="id">Newest ID</option>
+                                <option value="balance" selected>
+                                    Highest Balance
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="id" selected>Newest ID</option>
+                                <option value="balance">Highest Balance</option>
+                            }
+
+                        </select>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="col-md-2 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-search"></i> Search
+                        </button>
+
+                        <a asp-controller="Dashboard"
+                           asp-action="AdminBankAccounts"
+                           class="btn btn-outline-secondary">
+                            Reset
+                        </a>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Bank Accounts Table -->
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">Bank Accounts List</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Account Number</th>
+                                <th>Customer</th>
+                                <th>Account Type</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var account in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>#@account.Id</strong>
+                                    </td>
+
+                                    <td>
+                                        <strong>@account.AccountNumber</strong>
+                                    </td>
+
+                                    <td>@account.CustomerName</td>
+
+                                    <td>@account.AccountType</td>
+
+                                    <td class="fw-bold text-nowrap">
+                                        Rs. @account.Balance.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        @if (account.Status == "Active")
+                                        {
+                                            <span class="badge bg-success">
+                                                Active
+                                            </span>
+                                        }
+                                        else if (account.Status == "Inactive")
+                                        {
+                                            <span class="badge bg-danger">
+                                                Inactive
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @account.Status
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+
+                    <div style="font-size: 50px;">🔍</div>
+
+                    <h4 class="fw-bold mt-3">
+                        No Bank Accounts Found
+                    </h4>
+
+                    <p class="text-muted">
+                        No accounts match your search or selected filters.
+                    </p>
+
+                    <a asp-controller="Dashboard"
+                       asp-action="AdminBankAccounts"
+                       class="btn btn-outline-primary">
+                        Show All Accounts
+                    </a>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
+

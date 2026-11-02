@@ -1,0 +1,345 @@
+﻿
+@{
+    ViewData["Title"] = "Admin Dashboard";
+
+    var dashboard =
+        ViewBag.DashboardData
+        as OnlineBankingSystem.DTOs.Admin.AdminDashboardSummaryDto;
+}
+
+<div class="container py-5">
+
+    <!-- =====================================================
+         PAGE HEADER
+         ===================================================== -->
+    <div class="mb-4">
+        <h1 class="fw-bold">Admin Dashboard</h1>
+
+        <p class="text-muted">
+            Manage banking operations and customer requests.
+        </p>
+    </div>
+
+
+    <!-- =====================================================
+         ERROR MESSAGE
+         ===================================================== -->
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
+
+    <!-- =====================================================
+         ADMIN INFORMATION
+         ===================================================== -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="fw-bold">Welcome, Admin</h5>
+
+            <p class="text-muted mb-0">
+                You have administrator access to the
+                Online Banking System.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         DASHBOARD SUMMARY
+         ===================================================== -->
+    <div class="row g-4 mb-5">
+
+        <!-- Total Customers -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div style="font-size:40px;">👥</div>
+
+                    <h6 class="text-muted mt-3">Total Customers</h6>
+
+                    <h2 class="fw-bold">
+                        @(dashboard?.TotalCustomers ?? 0)
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Accounts -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div style="font-size:40px;">🏦</div>
+
+                    <h6 class="text-muted mt-3">Total Accounts</h6>
+
+                    <h2 class="fw-bold">
+                        @(dashboard?.TotalAccounts ?? 0)
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Bank Balance -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div style="font-size:40px;">💰</div>
+
+                    <h6 class="text-muted mt-3">Total Bank Balance</h6>
+
+                    <h2 class="fw-bold">
+                        Rs. @(dashboard?.TotalBankBalance ?? 0)
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Requests -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div style="font-size:40px;">⏳</div>
+
+                    <h6 class="text-muted mt-3">Pending Requests</h6>
+
+                    <h2 class="fw-bold">
+                        @(dashboard?.TotalPendingRequests ?? 0)
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         PENDING REQUEST SUMMARY
+         ===================================================== -->
+    <div class="row g-4 mb-5">
+
+        <!-- Cheque Book -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold">📘 Cheque Book</h5>
+
+                    <p class="text-muted">
+                        Pending cheque book requests
+                    </p>
+
+                    <h3 class="fw-bold">
+                        @(dashboard?.PendingChequeBookRequests ?? 0)
+                    </h3>
+
+                    <!-- Open Cheque Book Requests -->
+                    <a asp-controller="AdminDashboard"
+                       asp-action="ChequeBookRequests"
+                       class="btn btn-primary mt-2 w-100">
+                        Manage Cheque Book Requests
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Address Change -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold">🏠 Address Change</h5>
+
+                    <p class="text-muted">
+                        Pending address change requests
+                    </p>
+
+                    <h3 class="fw-bold">
+                        @(dashboard?.PendingAddressChangeRequests ?? 0)
+                    </h3>
+
+                    <a asp-controller="AdminDashboard"
+                       asp-action="AddressRequests"
+                       class="btn btn-primary mt-2 w-100">
+                        Manage Address Requests
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stop Payment -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold">🛑 Stop Payment</h5>
+
+                    <p class="text-muted">
+                        Pending stop payment requests
+                    </p>
+
+                    <h3 class="fw-bold">
+                        @(dashboard?.PendingStopPaymentRequests ?? 0)
+                    </h3>
+
+                    <a asp-controller="AdminDashboard"
+                       asp-action="StopPaymentRequests"
+                       class="btn btn-primary mt-2 w-100">
+                        Manage Stop Payment Requests
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ADMIN SERVICES
+         ===================================================== -->
+    <div class="mb-4">
+        <h3 class="fw-bold">Admin Services</h3>
+
+        <p class="text-muted">
+            Manage banking operations and customer requests.
+        </p>
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Customer Management -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div style="font-size:45px;">👥</div>
+
+                    <h5 class="fw-bold mt-3">Customers</h5>
+
+                    <p class="text-muted">
+                        Manage customer accounts and information.
+                    </p>
+
+                    <a asp-controller="Dashboard"
+                       asp-action="AdminCustomers"
+                       class="btn btn-outline-primary">
+                        Manage Customers
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Bank Accounts -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div style="font-size:45px;">🏦</div>
+
+                    <h5 class="fw-bold mt-3">Bank Accounts</h5>
+
+                    <p class="text-muted">
+                        View and manage customer bank accounts.
+                    </p>
+
+                    <a asp-controller="Dashboard"
+                       asp-action="AdminBankAccounts"
+                       class="btn btn-outline-primary">
+                        Manage Accounts
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Cheque Book Requests -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div style="font-size:45px;">📘</div>
+
+                    <h5 class="fw-bold mt-3">
+                        Cheque Book Requests
+                    </h5>
+
+                    <p class="text-muted">
+                        Review and approve cheque book requests.
+                    </p>
+
+                    <a asp-controller="AdminDashboard"
+                       asp-action="ChequeBookRequests"
+                       class="btn btn-outline-primary">
+                        Manage Requests
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Address Change -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div style="font-size:45px;">🏠</div>
+
+                    <h5 class="fw-bold mt-3">Address Change</h5>
+
+                    <p class="text-muted">
+                        Review customer address change requests.
+                    </p>
+
+                    <a asp-controller="AdminDashboard"
+                       asp-action="AddressRequests"
+                       class="btn btn-outline-primary">
+                        Manage Requests
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Stop Payment -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div style="font-size:45px;">🛑</div>
+
+                    <h5 class="fw-bold mt-3">Stop Payment</h5>
+
+                    <p class="text-muted">
+                        Review customer stop payment requests.
+                    </p>
+
+                    <a asp-controller="AdminDashboard"
+                       asp-action="StopPaymentRequests"
+                       class="btn btn-outline-danger">
+                        Manage Requests
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Logout -->
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div style="font-size:45px;">🚪</div>
+
+                    <h5 class="fw-bold mt-3">Admin Logout</h5>
+
+                    <p class="text-muted">
+                        Securely logout from the admin panel.
+                    </p>
+
+                    <a asp-controller="Account"
+                       asp-action="Logout"
+                       class="btn btn-outline-danger">
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

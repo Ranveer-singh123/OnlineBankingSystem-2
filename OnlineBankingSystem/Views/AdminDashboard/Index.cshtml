@@ -1,0 +1,292 @@
+﻿
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<!-- =========================================================
+     ONLINE BANKING SYSTEM
+     PREMIUM ADMIN DASHBOARD
+     ========================================================= -->
+
+<div class="container py-5 admin-dashboard-container">
+
+    <!-- PAGE HEADER -->
+    <div class="admin-page-header">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="admin-header-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="42" height="42"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M3 10h18L12 4 3 10z"></path>
+                    <path d="M5 10v9"></path>
+                    <path d="M9 10v9"></path>
+                    <path d="M15 10v9"></path>
+                    <path d="M19 10v9"></path>
+                    <path d="M3 21h18"></path>
+                </svg>
+            </div>
+
+            <div>
+                <span class="admin-eyebrow">
+                    ADMINISTRATION
+                </span>
+
+                <h1 class="mt-2 mb-2">
+                    Admin Dashboard
+                </h1>
+
+                <p>
+                    Manage banking operations and customer requests.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- WELCOME CARD -->
+    <div class="admin-welcome-card mb-5">
+
+        <div class="admin-welcome-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="30" height="30"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+
+        <div>
+            <h5>Welcome, Admin</h5>
+
+            <p class="mb-0">
+                You have administrator access to the Online Banking System.
+                Manage customer services from one place.
+            </p>
+        </div>
+
+        <span class="admin-access-badge">
+            Administrator
+        </span>
+
+    </div>
+
+    <!-- SERVICES SECTION -->
+    <div class="admin-services-heading mb-4">
+
+        <span class="premium-eyebrow">
+            MANAGEMENT CENTER
+        </span>
+
+        <h3 class="fw-bold mt-2 mb-1">
+            Banking Operations
+        </h3>
+
+        <p class="text-muted mb-0">
+            Select a service to manage its existing operations.
+        </p>
+
+    </div>
+
+    <!-- ADMIN SERVICES -->
+    <div class="row g-4">
+
+        <!-- CUSTOMERS -->
+        <div class="col-md-6 col-xl-4">
+
+            <div class="admin-service-card h-100">
+
+                <div class="admin-service-icon">
+                    <span aria-hidden="true">♙</span>
+                </div>
+
+                <h5>Customers</h5>
+
+                <p>
+                    Manage customer accounts and information.
+                </p>
+
+                <a asp-controller="Dashboard"
+                   asp-action="AdminCustomers"
+                   class="btn btn-admin-service w-100">
+
+                    Manage Customers
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- BANK ACCOUNTS -->
+        <div class="col-md-6 col-xl-4">
+
+            <div class="admin-service-card h-100">
+
+                <div class="admin-service-icon">
+                    <span aria-hidden="true">▤</span>
+                </div>
+
+                <h5>Bank Accounts</h5>
+
+                <p>
+                    View and manage customer bank accounts.
+                </p>
+
+                <a asp-controller="Dashboard"
+                   asp-action="AdminBankAccounts"
+                   class="btn btn-admin-service w-100">
+
+                    Manage Accounts
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- CHEQUE BOOK REQUESTS -->
+        <div class="col-md-6 col-xl-4">
+
+            <div class="admin-service-card h-100">
+
+                <div class="admin-service-icon">
+                    <span aria-hidden="true">▣</span>
+                </div>
+
+                <h5>Cheque Book Requests</h5>
+
+                <p>
+                    Review and manage cheque book requests.
+                </p>
+
+                <a asp-controller="AdminDashboard"
+                   asp-action="ChequeBookRequests"
+                   class="btn btn-admin-service w-100">
+
+                    Manage Requests
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- ADDRESS CHANGE -->
+        <div class="col-md-6 col-xl-4">
+
+            <div class="admin-service-card h-100">
+
+                <div class="admin-service-icon">
+                    <span aria-hidden="true">⌂</span>
+                </div>
+
+                <h5>Address Change</h5>
+
+                <p>
+                    Review customer address change requests.
+                </p>
+
+                <a asp-controller="AdminDashboard"
+                   asp-action="AddressRequests"
+                   class="btn btn-admin-service w-100">
+
+                    Manage Requests
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- STOP PAYMENT -->
+        <div class="col-md-6 col-xl-4">
+
+            <div class="admin-service-card h-100">
+
+                <div class="admin-service-icon stop-payment-icon">
+                    <span aria-hidden="true">⊘</span>
+                </div>
+
+                <h5>Stop Payment</h5>
+
+                <p>
+                    Review customer stop payment requests.
+                </p>
+
+                <a asp-controller="AdminDashboard"
+                   asp-action="StopPaymentRequests"
+                   class="btn btn-admin-danger w-100">
+
+                    Manage Requests
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- LOGOUT -->
+        <div class="col-md-6 col-xl-4">
+
+            <div class="admin-service-card h-100">
+
+                <div class="admin-service-icon logout-service-icon">
+                    <span aria-hidden="true">↗</span>
+                </div>
+
+                <h5>Admin Logout</h5>
+
+                <p>
+                    Securely sign out from the administration panel.
+                </p>
+
+                <a asp-controller="Account"
+                   asp-action="Logout"
+                   class="btn btn-admin-danger w-100">
+
+                    Logout Securely
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ADMIN SECURITY NOTE -->
+    <div class="admin-security-note mt-5">
+
+        <span class="admin-security-check" aria-hidden="true">✓</span>
+
+        <div>
+            <strong>Administrator Security</strong>
+
+            <p class="mb-0">
+                Review customer requests carefully and sign out
+                when you finish managing banking operations.
+            </p>
+        </div>
+
+    </div>
+
+</div>

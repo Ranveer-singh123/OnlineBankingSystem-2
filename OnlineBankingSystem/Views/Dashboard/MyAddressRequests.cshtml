@@ -1,0 +1,73 @@
+﻿@model List<OnlineBankingSystem.Controllers.AddressChangeRequestViewModel>
+
+@{
+    ViewData["Title"] = "My Address Change Requests";
+}
+
+<div class="container py-5">
+
+    <h1 class="fw-bold mb-3">
+        📋 My Address Change Requests
+    </h1>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                @foreach (var request in Model)
+                {
+                    <div class="border rounded p-3 mb-3">
+
+                        <h5>
+                            Request #@request.Id
+                        </h5>
+
+                        <p>
+                            <strong>Account:</strong>
+                            @request.AccountNumber
+                        </p>
+
+                        <p>
+                            <strong>Current Address:</strong>
+                            @request.CurrentAddress
+                        </p>
+
+                        <p>
+                            <strong>New Address:</strong>
+                            @request.NewAddress
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            @request.Status
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Date:</strong>
+                            @request.RequestDate
+                            .ToLocalTime()
+                            .ToString("dd MMM yyyy, hh:mm tt")
+                        </p>
+
+                    </div>
+                }
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No address change requests found.
+        </div>
+    }
+
+</div>

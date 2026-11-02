@@ -1,0 +1,646 @@
+/* =========================================================
+   ONLINE BANKING SYSTEM
+   PROFESSIONAL WEBSITE DESIGN
+   ========================================================= */
+/* =========================================================
+   PAGE LAYOUT
+   Footer ko hamesha page ke bottom par rakhne ke liye
+   ========================================================= */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   Main content available space lega.
+   Is wajah se footer bottom par chala jayega.
+   ========================================================= */
+
+main {
+    flex: 1;
+}
+
+/* =========================================================
+   GLOBAL BODY
+   ========================================================= */
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #1f2937;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   Keeps website content at a professional width.
+   ========================================================= */
+
+.container {
+    max-width: 1200px;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.navbar {
+    background-color: #0b1f3a !important;
+    padding: 16px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ---------- Website Logo ---------- */
+
+.navbar-brand {
+    color: #ffffff !important;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+
+/* ---------- Navigation Links ---------- */
+
+.navbar .nav-link {
+    color: #dbe5f1 !important;
+    font-size: 15px;
+    font-weight: 500;
+    margin-left: 18px;
+    transition: 0.25s;
+}
+
+
+    .navbar .nav-link:hover {
+        color: #ffffff !important;
+    }
+
+
+/* ---------- Login Button ---------- */
+
+.navbar .btn-light {
+    color: #0b1f3a;
+    background-color: #ffffff;
+    border: none;
+    padding: 8px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+    .navbar .btn-light:hover {
+        background-color: #e8eef7;
+    }
+
+
+/* =========================================================
+   HERO SECTION
+   ========================================================= */
+
+.hero-section {
+    background-color: #ffffff;
+    margin-top: 35px;
+    padding: 65px 55px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+
+/* ---------- Welcome Badge ---------- */
+
+.welcome-badge {
+    display: inline-block;
+    background-color: #eef4fb;
+    color: #0b1f3a;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+
+/* ---------- Main Heading ---------- */
+
+.hero-title {
+    color: #0b1f3a;
+    font-size: 46px;
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+
+/* ---------- Hero Description ---------- */
+
+.hero-text {
+    color: #667085;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+
+/* ---------- Hero Button ---------- */
+
+.hero-button {
+    background-color: #0b1f3a;
+    border-color: #0b1f3a;
+    padding: 12px 25px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+    .hero-button:hover {
+        background-color: #163b6d;
+        border-color: #163b6d;
+    }
+
+
+/* =========================================================
+   SECURITY CARD
+   ========================================================= */
+
+.security-card {
+    background-color: #f9fbfe;
+    text-align: center;
+    padding: 38px 30px;
+    border: 1px solid #e6ebf2;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ---------- Security Icon ---------- */
+
+.security-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+
+/* ---------- Security Heading ---------- */
+
+.security-card h3 {
+    color: #0b1f3a;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+
+/* ---------- Security Description ---------- */
+
+.security-card p {
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+
+/* ---------- Horizontal Line ---------- */
+
+.security-card hr {
+    border: 0;
+    border-top: 1px solid #dfe5ec;
+    margin: 20px 0;
+}
+
+
+/* ---------- Security Features ---------- */
+
+.security-features {
+    display: flex;
+    justify-content: space-between;
+    color: #475467;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   SERVICES SECTION
+   ========================================================= */
+
+.services-section {
+    margin-top: 55px;
+    margin-bottom: 60px;
+}
+
+
+/* ---------- Section Heading ---------- */
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+
+.section-small-title {
+    color: #526d91;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+.section-heading h2 {
+    color: #0b1f3a;
+    font-size: 30px;
+    font-weight: 700;
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+
+.section-heading p {
+    color: #667085;
+    font-size: 15px;
+    margin: 0;
+}
+
+
+/* =========================================================
+   SERVICE CARDS
+   ========================================================= */
+
+.service-card {
+    background-color: #ffffff;
+    min-height: 205px;
+    padding: 28px;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: 0.25s;
+}
+
+
+    /* ---------- Card Hover ---------- */
+
+    .service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+    }
+
+
+/* ---------- Service Icon ---------- */
+
+.service-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+
+/* ---------- Service Heading ---------- */
+
+.service-card h3 {
+    color: #0b1f3a;
+    font-size: 19px;
+    font-weight: 650;
+    margin-bottom: 10px;
+}
+
+
+/* ---------- Service Description ---------- */
+
+.service-card p {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* =========================================================
+   FOOTER - SLIM VERSION
+   ========================================================= */
+
+.footer {
+    background-color: #0b1f3a;
+    color: #dbe5f1;
+    padding: 20px 0 !important; /* thora bada */
+    margin-top: auto;
+    width: 100%;
+}
+
+    .footer .container {
+        max-width: 1200px; /* wapis full width */
+    }
+
+    .footer .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .footer h5 {
+        color: #ffffff;
+        font-size: 16px !important; /* thora bada */
+        font-weight: 700;
+        margin: 0 !important;
+    }
+
+    .footer p {
+        color: #cbd5e1;
+        font-size: 16px !important; /* thora bada */
+        margin: 3px 0 0 0 !important;
+    }
+
+
+/* =========================================================
+   LOGIN PAGE
+   We will use this section in the next step.
+   ========================================================= */
+
+.login-box {
+    background-color: #ffffff;
+    max-width: 450px;
+    margin: 60px auto;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+.login-title {
+    color: #0b1f3a;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   FORM CONTROLS
+   ========================================================= */
+
+.form-control {
+    min-height: 45px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+
+    .form-control:focus {
+        border-color: #0b1f3a;
+        box-shadow: 0 0 0 0.15rem rgba(11, 31, 58, 0.12);
+    }
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 991px) {
+
+    .hero-section {
+        padding: 50px 35px;
+    }
+
+    .hero-title {
+        font-size: 40px;
+    }
+
+    .security-card {
+        margin-top: 35px;
+    }
+}
+
+
+@media (max-width: 576px) {
+
+    .hero-section {
+        padding: 40px 22px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .hero-text {
+        font-size: 15px;
+    }
+
+    .security-features {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .services-section {
+        margin-top: 40px;
+    }
+}
+
+/* --- FOOTER OVERLAP FIX - FINAL --- */
+html, body {
+    height: 100% !important;
+}
+
+body {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+}
+
+main {
+    flex: 1 0 auto !important;
+    padding-bottom: 40px;
+}
+
+.footer {
+    position: relative !important; /* ye overlap khatam karega */
+    left: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    margin-top: auto !important;
+    padding: 15px 0 !important;
+    background-color: #0b1f3a;
+    flex-shrink: 0;
+}
+
+    .footer h5 {
+        font-size: 15px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .footer p {
+        font-size: 13px !important;
+        margin: 0 !important;
+    }
+
+/* =========================================================
+   LOGIN PAGE
+   Professional customer login design
+   ========================================================= */
+
+.login-page {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 15px;
+}
+
+
+/* =========================================================
+   LOGIN BOX
+   ========================================================= */
+
+.login-box {
+    width: 100%;
+    max-width: 440px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+    border: 1px solid #e6ebf2;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   LOGIN HEADER
+   ========================================================= */
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/* ---------- Login Icon ---------- */
+
+.login-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+
+/* ---------- Login Heading ---------- */
+
+.login-header h1 {
+    color: #0b1f3a;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+
+/* ---------- Login Description ---------- */
+
+.login-header p {
+    color: #667085;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* =========================================================
+   FORM LABEL
+   ========================================================= */
+
+.login-box .form-label {
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+
+/* =========================================================
+   INPUT FIELDS
+   ========================================================= */
+
+.login-box .form-control {
+    height: 46px;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    padding: 10px 13px;
+    font-size: 14px;
+}
+
+
+    .login-box .form-control:focus {
+        border-color: #0b1f3a;
+        box-shadow: 0 0 0 3px rgba(11, 31, 58, 0.10);
+    }
+
+
+/* =========================================================
+   LOGIN BUTTON
+   ========================================================= */
+
+.login-button {
+    width: 100%;
+    height: 46px;
+    background-color: #0b1f3a;
+    border-color: #0b1f3a;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+    .login-button:hover {
+        background-color: #163b6d;
+        border-color: #163b6d;
+    }
+
+
+/* =========================================================
+   FORGOT PASSWORD
+   ========================================================= */
+
+.forgot-password {
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+    .forgot-password a {
+        color: #0b1f3a;
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+
+/* =========================================================
+   SECURITY MESSAGE
+   ========================================================= */
+
+.login-security {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.6;
+}
+

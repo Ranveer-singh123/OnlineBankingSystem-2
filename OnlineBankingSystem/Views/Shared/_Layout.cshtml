@@ -1,0 +1,216 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- BASIC HTML SETTINGS -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Online Banking System</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <!-- PROJECT CSS -->
+    <link rel="stylesheet"
+          href="~/OnlineBankingSystem.styles.css"
+          asp-append-version="true" />
+
+    <!-- BANKING THEME CSS -->
+    <link rel="stylesheet"
+          href="~/css/banking-theme.css"
+          asp-append-version="true" />
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- =====================================================
+         NAVBAR START
+         ===================================================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+
+                <!-- BANK LOGO / BRAND -->
+                <a class="navbar-brand bank-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <span class="bank-brand-mark" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="28"
+                             height="28"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M3 10h18L12 4 3 10z"></path>
+                            <path d="M5 10v9"></path>
+                            <path d="M9 10v9"></path>
+                            <path d="M15 10v9"></path>
+                            <path d="M19 10v9"></path>
+                            <path d="M3 21h18"></path>
+                            <path d="M2 19h20"></path>
+                        </svg>
+                    </span>
+
+                    <span class="bank-brand-text">
+                        <span class="bank-brand-name">Online Banking</span>
+                        <span class="bank-brand-tagline">
+                            Secure Banking • Smarter Future
+                        </span>
+                    </span>
+                </a>
+
+                <!-- MOBILE MENU BUTTON -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- NAVIGATION LINKS -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <!-- LEFT NAVIGATION -->
+                    <ul class="navbar-nav me-auto">
+
+                        <!-- HOME -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <!-- ABOUT -->
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Privacy">
+                                About
+                            </a>
+                        </li>
+
+                        <!-- CUSTOMER DASHBOARD -->
+                        @if (!string.IsNullOrEmpty(
+                            Context.Session.GetString("JwtToken")))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Dashboard"
+                                   asp-action="Index">
+                                    My Dashboard
+                                </a>
+                            </li>
+                        }
+
+                        <!-- ADMIN DASHBOARD -->
+                        @if (!string.IsNullOrEmpty(
+                            Context.Session.GetString("JwtToken")) &&
+                            Context.Session.GetString("Role") == "Admin")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="AdminDashboard"
+                                   asp-action="Index">
+                                    🛡️ Admin Dashboard
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- RIGHT NAVIGATION -->
+                    <div class="d-flex align-items-center">
+
+                        <!-- LOGIN / LOGOUT -->
+                        @if (!string.IsNullOrEmpty(
+                            Context.Session.GetString("JwtToken")))
+                        {
+                            <a class="btn btn-light"
+                               asp-controller="Account"
+                               asp-action="Logout">
+                                Logout
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-light"
+                               asp-controller="Account"
+                               asp-action="Login">
+                                Login
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- NAVBAR END -->
+    <!-- =====================================================
+         MAIN CONTENT
+         flex-grow-1 makes the content area fill empty space
+         ===================================================== -->
+    <main role="main" class="flex-grow-1 w-100">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+
+    <!-- =====================================================
+         GLOBAL FOOTER
+         Stays at the bottom on short pages
+         ===================================================== -->
+    <footer class="footer mt-auto">
+        <div class="container">
+
+            <div class="row align-items-center gy-3">
+
+                <!-- FOOTER BRAND -->
+                <div class="col-12 col-md-6 text-center text-md-start">
+                    <h5>🏦 Online Banking System</h5>
+                    <p class="mb-0">
+                        Secure and convenient online banking
+                        services for our customers.
+                    </p>
+                </div>
+
+                <!-- FOOTER COPYRIGHT -->
+                <div class="col-12 col-md-6 text-center text-md-end">
+                    <p class="mb-1">
+                        © @DateTime.Now.Year Online Banking System
+                    </p>
+                    <p class="mb-0">
+                        Secure Banking • Fast Service • Easy Access
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+    <!-- FOOTER END -->
+    <!-- =====================================================
+         JAVASCRIPT FILES
+         ===================================================== -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

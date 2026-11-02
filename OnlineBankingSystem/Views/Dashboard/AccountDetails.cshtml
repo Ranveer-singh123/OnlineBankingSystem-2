@@ -1,0 +1,358 @@
+﻿@model OnlineBankingSystem.Controllers.DashboardAccountViewModel
+
+@{
+    ViewData["Title"] = "Account Details";
+}
+
+<!-- =========================================================
+     ACCOUNT DETAILS PAGE
+     ========================================================= -->
+
+<div class="container py-5">
+
+    <!-- =====================================================
+         PAGE HEADER
+         ====================================================== -->
+
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
+
+        <div>
+
+            <h1 class="fw-bold">
+                Account Details
+            </h1>
+
+            <p class="text-muted mb-0">
+                View your bank account information.
+            </p>
+
+        </div>
+
+
+        <a asp-controller="Dashboard"
+           asp-action="Index"
+           class="btn btn-outline-primary">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         ACCOUNT CARD
+         ====================================================== -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="card shadow-sm">
+
+        <div class="card-body p-4">
+
+
+            <!-- =================================================
+                 ACCOUNT HEADER
+                 ================================================== -->
+
+            <div class="d-flex justify-content-between
+                align-items-center mb-4">
+
+                <div>
+
+                    <h3 class="fw-bold mb-1">
+                        @Model.AccountType Account
+                    </h3>
+
+                    <p class="text-muted mb-0">
+                        Account Number:
+                        <strong>
+                            @Model.AccountNumber
+                        </strong>
+                    </p>
+
+                </div>
+
+
+                <span class="badge bg-success fs-6">
+
+                    @Model.Status
+
+                </span>
+
+            </div>
+
+
+            <hr />
+
+
+            <!-- =================================================
+                 BALANCE
+                 ================================================== -->
+
+            <div class="text-center py-4">
+
+                <p class="text-muted mb-2">
+                    Available Balance
+                </p>
+
+                <h1 class="fw-bold text-primary">
+
+                    Rs. @Model.Balance.ToString("N2")
+
+                </h1>
+
+            </div>
+
+
+            <hr />
+
+
+            <!-- =================================================
+                 ACCOUNT INFORMATION
+                 ================================================== -->
+
+            <div class="row g-4 mt-2">
+
+                <!-- Account Number -->
+
+                <div class="col-md-6">
+
+                    <div class="border rounded p-3">
+
+                        <small class="text-muted">
+                            Account Number
+                        </small>
+
+                        <h5 class="mb-0 mt-1">
+                            @Model.AccountNumber
+                        </h5>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Account Type -->
+
+                <div class="col-md-6">
+
+                    <div class="border rounded p-3">
+
+                        <small class="text-muted">
+                            Account Type
+                        </small>
+
+                        <h5 class="mb-0 mt-1">
+                            @Model.AccountType
+                        </h5>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Balance -->
+
+                <div class="col-md-6">
+
+                    <div class="border rounded p-3">
+
+                        <small class="text-muted">
+                            Current Balance
+                        </small>
+
+                        <h5 class="mb-0 mt-1">
+                            Rs. @Model.Balance.ToString("N2")
+                        </h5>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Status -->
+
+                <div class="col-md-6">
+
+                    <div class="border rounded p-3">
+
+                        <small class="text-muted">
+                            Account Status
+                        </small>
+
+                        <h5 class="mb-0 mt-1">
+                            @Model.Status
+                        </h5>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 BANKING ACTIONS
+                 ================================================== -->
+
+            <div class="mt-5">
+
+                <h4 class="fw-bold mb-3">
+                    Banking Services
+                </h4>
+
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+
+                        <a asp-controller="Dashboard"
+                           asp-action="Deposit"
+                           asp-route-accountNumber="@Model.AccountNumber"
+                           class="btn btn-primary w-100">
+                            💰 Deposit Money
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <a asp-controller="Dashboard"
+                           asp-action="Withdraw"
+                           asp-route-accountNumber="@Model.AccountNumber"
+                           class="btn btn-warning w-100">
+                            💸 Withdraw Money
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <a asp-controller="Dashboard"
+                           asp-action="Transfer"
+                           asp-route-accountNumber="@Model.AccountNumber"
+                           class="btn btn-success w-100">
+                            🔄 Transfer Money
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <a asp-controller="Dashboard"
+                           asp-action="Transactions"
+                           asp-route-accountNumber="@Model.AccountNumber"
+                           class="btn btn-outline-primary w-100">
+                            📋 Transaction History
+                        </a>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <a asp-controller="Dashboard"
+                           asp-action="Statements"
+                           asp-route-accountNumber="@Model.AccountNumber"
+                           class="btn btn-outline-secondary w-100">
+                            📄 Statements
+                        </a>
+
+                    </div>
+                    <div class="col-md-4">
+
+                        <a asp-controller="Dashboard"
+                           asp-action="ChequeBookRequest"
+                           asp-route-accountNumber="@Model.AccountNumber"
+                           class="btn btn-outline-primary w-100">
+
+                            📘 Request Cheque Book
+
+                        </a>
+
+                    </div>
+
+                    <div class="col-md-4">
+                        <a asp-controller="Dashboard"
+                           asp-action="ChequeBookRequests"
+                           class="btn btn-outline-secondary w-100">
+                            📋 My Cheque Book Requests
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+                        <a asp-controller="Dashboard"
+                           asp-action="AddressChangeRequest"
+                           asp-route-accountNumber="@Model.AccountNumber"
+                           class="btn btn-outline-primary w-100">
+                            🏠 Request Address Change
+                        </a>
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <a asp-controller="Dashboard"
+                           asp-action="MyAddressRequests"
+                           class="btn btn-outline-secondary w-100">
+
+                            📋 My Address Change Requests
+
+                        </a>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <a asp-controller="Dashboard"
+                           asp-action="StopPaymentRequest"
+                           asp-route-accountNumber="@Model.AccountNumber"
+                           class="btn btn-outline-danger w-100">
+
+                            🛑 Stop Payment Request
+
+                        </a>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <a asp-controller="Dashboard"
+                           asp-action="StopPaymentRequests"
+                           class="btn btn-outline-secondary w-100">
+
+                            📋 My Stop Payment Requests
+
+                        </a>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <a asp-controller="Dashboard"
+                           asp-action="Index"
+                           class="btn btn-outline-dark w-100">
+
+                            ← Dashboard
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

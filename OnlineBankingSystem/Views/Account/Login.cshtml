@@ -1,0 +1,212 @@
+﻿@{
+    ViewData["Title"] = "Customer Login";
+}
+
+<!-- =========================================================
+     ONLINE BANKING SYSTEM
+     MODERN SECURE CUSTOMER LOGIN
+     ========================================================= -->
+
+<div class="secure-login-page">
+
+    <div class="secure-login-card">
+
+        <!-- Bank Branding -->
+        <div class="secure-login-brand">
+
+            <div class="secure-login-logo">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 64 64"
+                     role="img"
+                     aria-label="Online Banking logo">
+
+                    <path d="M6 23 L32 7 L58 23 Z"
+                          fill="#D4AF37" />
+
+                    <path d="M10 26 H54"
+                          stroke="#D4AF37"
+                          stroke-width="3"
+                          fill="none" />
+
+                    <g fill="#FFFFFF">
+                        <rect x="13" y="28" width="7" height="22" rx="1" />
+                        <rect x="28.5" y="28" width="7" height="22" rx="1" />
+                        <rect x="44" y="28" width="7" height="22" rx="1" />
+                        <rect x="9" y="51" width="46" height="4" rx="1" />
+                        <rect x="6" y="57" width="52" height="3" rx="1" />
+                    </g>
+                </svg>
+            </div>
+
+            <div class="secure-brand-name">
+                ONLINE BANKING
+            </div>
+
+            <div class="secure-brand-subtitle">
+                SECURE DIGITAL BANKING
+            </div>
+
+        </div>
+
+        <!-- Login Heading -->
+        <div class="secure-login-heading">
+
+            <h1>Welcome Back</h1>
+
+            <p>
+                Sign in with your User ID and password
+                to access your account.
+            </p>
+
+        </div>
+
+        <!-- Login Form -->
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            <!-- Error Notifications -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                var errors = ViewData.ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Where(e => !string.IsNullOrWhiteSpace(e.ErrorMessage))
+                    .Select(e => e.ErrorMessage)
+                    .Distinct()
+                    .ToList();
+
+                @if (errors.Any())
+                {
+                    <div class="alert alert-danger alert-dismissible fade show secure-login-error"
+                         role="alert">
+
+                        <strong>Login Failed!</strong>
+
+                        <ul class="mb-0 mt-2">
+                            @foreach (var error in errors)
+                            {
+                                <li>@error</li>
+                            }
+                        </ul>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"
+                                aria-label="Close">
+                        </button>
+
+                    </div>
+                }
+            }
+
+            <!-- User ID -->
+            <div class="secure-login-field">
+
+                <label for="UserName">
+                    User ID
+                </label>
+
+                <div class="secure-input-wrapper">
+
+                    <span class="secure-input-icon" aria-hidden="true">
+                        
+                    </span>
+
+                    <input type="text"
+                           id="UserName"
+                           name="UserName"
+                           class="form-control secure-login-input"
+                           placeholder="Enter your User ID"
+                           autocomplete="username"
+                           required />
+
+                </div>
+
+            </div>
+
+            <!-- Password -->
+            <div class="secure-login-field">
+
+                <label for="Password">
+                    Password
+                </label>
+
+                <div class="secure-input-wrapper">
+
+                    <span class="secure-input-icon" aria-hidden="true">
+                        
+                    </span>
+
+                    <input type="password"
+                           id="Password"
+                           name="Password"
+                           class="form-control secure-login-input"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required />
+
+                </div>
+
+            </div>
+
+            <!-- Remember Me -->
+            <div class="secure-login-options">
+
+                <div class="form-check">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="rememberMe"
+                           name="RememberMe"
+                           value="true" />
+
+                    <label class="form-check-label"
+                           for="rememberMe">
+                        Remember me
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit"
+                    class="btn secure-login-button">
+
+                Sign In
+                <span class="secure-login-arrow">→</span>
+
+            </button>
+
+            <!-- Existing Forgot Password Link -->
+            <div class="secure-forgot-password">
+                <a href="#">
+                    Forgot your password?
+                </a>
+            </div>
+
+        </form>
+
+        <!-- Security Information -->
+        <div class="secure-login-security">
+
+            <span class="secure-security-icon">🔐</span>
+
+            <span>
+                Your banking session is protected.
+                Never share your password with anyone.
+            </span>
+
+        </div>
+
+        <!-- Footer -->
+        @* <div class="secure-login-footer">
+            ONLINE BANKING SYSTEM
+        </div> *@
+        <div class="secure-login-footer">
+            © @DateTime.Now.Year Online Banking System. All rights reserved.
+        </div>
+
+    </div>
+
+</div>

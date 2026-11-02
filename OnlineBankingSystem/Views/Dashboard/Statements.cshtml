@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["Title"] = "Bank Statements";
+}
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
+
+        <div>
+            <h1 class="fw-bold">
+                Bank Statements
+            </h1>
+
+            <p class="text-muted mb-0">
+                Account:
+                <strong>
+                    @ViewBag.AccountNumber
+                </strong>
+            </p>
+        </div>
+
+        <a asp-controller="Dashboard"
+           asp-action="AccountDetails"
+           asp-route-accountNumber="@ViewBag.AccountNumber"
+           class="btn btn-outline-primary">
+            ← Back to Account
+        </a>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Monthly Statement -->
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body p-4 text-center">
+
+                    <div style="font-size:55px;">
+                        📅
+                    </div>
+
+                    <h3 class="fw-bold mt-3">
+                        Monthly Statement
+                    </h3>
+
+                    <p class="text-muted">
+                        View your transactions and
+                        account summary for a specific month.
+                    </p>
+
+                    <a asp-controller="Dashboard"
+                       asp-action="MonthlyStatement"
+                       asp-route-accountNumber="@ViewBag.AccountNumber"
+                       class="btn btn-primary w-100 mt-3">
+                        📄 View Monthly Statement
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Annual Statement -->
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body p-4 text-center">
+
+                    <div style="font-size:55px;">
+                        📊
+                    </div>
+
+                    <h3 class="fw-bold mt-3">
+                        Annual Statement
+                    </h3>
+
+                    <p class="text-muted">
+                        View your complete account
+                        statement for a specific year.
+                    </p>
+
+                    <a asp-controller="Dashboard"
+                       asp-action="AnnualStatement"
+                       asp-route-accountNumber="@ViewBag.AccountNumber"
+                       class="btn btn-success w-100 mt-3">
+                        📄 View Annual Statement
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,226 @@
+﻿
+@{
+    ViewData["Title"] = "Transfer Money";
+
+    var receiver = ViewBag.Receiver;
+    var isVerified = receiver != null;
+}
+
+<div class="container py-5">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="fw-bold">Transfer Money</h1>
+
+            <p class="text-muted mb-0">
+                Securely transfer money to another bank account.
+            </p>
+        </div>
+
+        <a asp-controller="Dashboard"
+           asp-action="AccountDetails"
+           asp-route-accountNumber="@ViewBag.AccountNumber"
+           class="btn btn-outline-primary">
+            ← Back to Account
+        </a>
+
+    </div>
+
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7 col-md-9">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- HEADER -->
+                    <div class="text-center mb-4">
+
+                        <div class="mb-3" style="font-size:55px;">
+                            💳
+                        </div>
+
+                        <h3 class="fw-bold">
+                            Funds Transfer
+                        </h3>
+
+                        <p class="text-muted">
+                            Verify receiver details before transferring.
+                        </p>
+
+                    </div>
+
+
+                    <!-- SENDER ACCOUNT -->
+                    <div class="p-3 rounded-3 mb-4"
+                         style="background:#f1f3f8;">
+
+                        <small class="text-muted">
+                            TRANSFER FROM
+                        </small>
+
+                        <h5 class="fw-bold mb-0 mt-1">
+                            @ViewBag.AccountNumber
+                        </h5>
+
+                    </div>
+
+
+                    <!-- ERROR MESSAGE -->
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+
+                    <!-- FORM 1: VERIFY RECEIVER -->
+                    <form asp-controller="Dashboard"
+                          asp-action="VerifyReceiver"
+                          method="post">
+
+                        <input type="hidden"
+                               name="fromAccountNumber"
+                               value="@ViewBag.AccountNumber" />
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Receiver Account Number
+                            </label>
+
+                            <input type="text"
+                                   name="toAccountNumber"
+                                   class="form-control form-control-lg"
+                                   placeholder="Enter receiver account number"
+                                   value="@ViewBag.ToAccountNumber"
+                                   required />
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Transfer Amount
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text fw-bold">
+                                    Rs.
+                                </span>
+
+                                <input type="number"
+                                       name="amount"
+                                       class="form-control form-control-lg"
+                                       placeholder="Enter amount"
+                                       min="0.01"
+                                       step="0.01"
+                                       value="@ViewBag.Amount"
+                                       required />
+
+                            </div>
+
+                        </div>
+
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100 fw-bold">
+
+                            🔍 Verify Receiver
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- VERIFIED RECEIVER DETAILS -->
+                    @if (isVerified)
+                    {
+                        <div class="card border-success mt-4 mb-4">
+
+                            <div class="card-body">
+
+                                <h5 class="fw-bold text-success mb-3">
+                                    ✓ Receiver Account Verified
+                                </h5>
+
+                                <p class="mb-2">
+                                    <strong>Account Holder:</strong>
+                                    @receiver.AccountHolderName
+                                </p>
+
+                                <p class="mb-2">
+                                    <strong>Account Number:</strong>
+                                    @receiver.MaskedAccountNumber
+                                </p>
+
+                                <p class="mb-2">
+                                    <strong>Account Type:</strong>
+                                    @receiver.AccountType
+                                </p>
+
+                                <p class="mb-0">
+                                    <strong>Account Status:</strong>
+                                    @receiver.Status
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- FORM 2: CONFIRM TRANSFER -->
+                        <form asp-controller="Dashboard"
+                              asp-action="Transfer"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="fromAccountNumber"
+                                   value="@ViewBag.AccountNumber" />
+
+                            <input type="hidden"
+                                   name="toAccountNumber"
+                                   value="@ViewBag.ToAccountNumber" />
+
+                            <input type="hidden"
+                                   name="amount"
+                                   value="@ViewBag.Amount" />
+
+                            <div class="alert alert-light border">
+
+                                <strong>🔒 Final Confirmation</strong>
+
+                                <p class="text-muted small mb-0 mt-1">
+                                    Please check the receiver details and amount
+                                    before confirming this transaction.
+                                </p>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-success btn-lg w-100 fw-bold">
+
+                                ✓ Confirm Transfer
+
+                            </button>
+
+                        </form>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

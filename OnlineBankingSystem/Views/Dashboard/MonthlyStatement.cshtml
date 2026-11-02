@@ -1,0 +1,305 @@
+﻿@model OnlineBankingSystem.Controllers.BankStatementViewModel
+
+@{
+    ViewData["Title"] = "Monthly Statement";
+}
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
+
+        <div>
+            <h1 class="fw-bold">
+                Monthly Statement
+            </h1>
+
+            <p class="text-muted mb-0">
+                Account:
+                <strong>
+                    @Model.AccountNumber
+                </strong>
+            </p>
+        </div>
+
+        <a asp-controller="Dashboard"
+           asp-action="Statements"
+           asp-route-accountNumber="@Model.AccountNumber"
+           class="btn btn-outline-primary">
+            ← Back to Statements
+        </a>
+
+    </div>
+
+
+    <!-- Month Selection -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form asp-controller="Dashboard"
+                  asp-action="MonthlyStatement"
+                  method="get">
+
+                <input type="hidden"
+                       name="accountNumber"
+                       value="@Model.AccountNumber" />
+
+                <div class="row align-items-end">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label fw-semibold">
+                            Year
+                        </label>
+
+                        <input type="number"
+                               name="year"
+                               value="@Model.FromDate.Year"
+                               class="form-control"
+                               min="2000"
+                               max="2100" />
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label fw-semibold">
+                            Month
+                        </label>
+
+                        <input type="number"
+                               name="month"
+                               value="@Model.FromDate.Month"
+                               class="form-control"
+                               min="1"
+                               max="12" />
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            🔍 View Statement
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Error -->
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
+
+    <!-- Summary -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Opening Balance
+                    </small>
+
+                    <h4 class="fw-bold mt-2">
+                        Rs. @Model.OpeningBalance.ToString("N2")
+                    </h4>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Total Deposits
+                    </small>
+
+                    <h4 class="fw-bold text-success mt-2">
+                        Rs. @Model.TotalDeposits.ToString("N2")
+                    </h4>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Total Withdrawals
+                    </small>
+
+                    <h4 class="fw-bold text-danger mt-2">
+                        Rs. @Model.TotalWithdrawals.ToString("N2")
+                    </h4>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <small class="text-muted">
+                        Closing Balance
+                    </small>
+
+                    <h4 class="fw-bold text-primary mt-2">
+                        Rs. @Model.ClosingBalance.ToString("N2")
+                    </h4>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Transaction List -->
+    <div class="card shadow-sm">
+
+        <div class="card-body p-0">
+
+            <div class="p-4 border-bottom">
+
+                <h4 class="fw-bold mb-1">
+                    Transactions
+                </h4>
+
+                <p class="text-muted mb-0">
+                    @Model.FromDate.ToString("dd MMM yyyy")
+                    -
+                    @Model.ToDate.ToString("dd MMM yyyy")
+                </p>
+
+            </div>
+
+
+            @if (Model.Transactions.Count == 0)
+            {
+                <div class="text-center p-5">
+
+                    <div style="font-size:50px;">
+                        📋
+                    </div>
+
+                    <h5 class="fw-bold mt-3">
+                        No Transactions
+                    </h5>
+
+                    <p class="text-muted">
+                        No transactions were found
+                        for this month.
+                    </p>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover
+                        align-middle mb-0">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th class="px-4">
+                                    Date
+                                </th>
+
+                                <th>
+                                    Type
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Balance After
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            @foreach (var transaction
+                                     in Model.Transactions)
+                            {
+                                var formattedDate =
+                                    transaction.TransactionDate
+                                        .ToLocalTime()
+                                        .ToString(
+                                            "dd MMM yyyy, hh:mm tt");
+
+                                <tr>
+
+                                    <td class="px-4">
+                                        @formattedDate
+                                    </td>
+
+                                    <td>
+                                        @transaction.TransactionType
+                                    </td>
+
+                                    <td class="fw-semibold">
+                                        Rs.
+                                        @transaction.Amount.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        Rs.
+                                        @transaction.BalanceAfterTransaction.ToString("N2")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

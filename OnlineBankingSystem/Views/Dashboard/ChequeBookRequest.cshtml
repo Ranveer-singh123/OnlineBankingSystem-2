@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Cheque Book Request";
+}
+
+<div class="container py-5">
+    
+    <!-- ============================================
+         PAGE HEADER
+    ============================================= -->
+
+    <div class="mb-4">
+
+        <h1 class="fw-bold">
+            Cheque Book Request
+        </h1>
+
+        <p class="text-muted">
+            Request a new cheque book for your bank account.
+        </p>
+
+    </div>
+
+
+    <!-- ============================================
+         REQUEST CARD
+    ============================================= -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-body p-4">
+
+            <div class="mb-4">
+
+                <label class="form-label text-muted">
+                    Account Number
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       value="@ViewBag.AccountNumber"
+                       readonly />
+
+            </div>
+
+            <form asp-controller="Dashboard"
+                  asp-action="SubmitChequeBookRequest"
+                  method="post">
+
+                <input type="hidden"
+                       name="accountNumber"
+                       value="@ViewBag.AccountNumber" />
+
+                <div class="mb-4">
+                    <label class="form-label">
+                        Number of Cheque Leaves
+                    </label>
+
+                    <select name="numberOfLeaves"
+                            id="numberOfLeaves"
+                            class="form-select"
+                            required>
+
+                        <option value="">Select number of leaves</option>
+                        <option value="10">10 Leaves</option>
+                        <option value="25">25 Leaves</option>
+                        <option value="50">50 Leaves</option>
+                        <option value="100">100 Leaves</option>
+
+                    </select>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    📘 Submit Cheque Book Request
+                </button>
+
+            </form>
+
+
+            <div class="text-center mt-3">
+
+                <a asp-controller="Dashboard"
+                   asp-action="AccountDetails"
+                   asp-route-accountNumber="@ViewBag.AccountNumber"
+                   class="text-decoration-none">
+
+                    ← Back to Account
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}

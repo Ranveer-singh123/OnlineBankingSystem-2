@@ -1,0 +1,260 @@
+﻿
+@model IEnumerable<OnlineBankingSystem.Models.AddressChangeRequest>
+
+@{
+    ViewData["Title"] = "Address Change Requests";
+}
+
+<div class="container py-5 admin-request-page">
+
+    <!-- Page Header -->
+    <div class="admin-request-header d-flex flex-column flex-md-row
+                justify-content-between align-items-md-center gap-3 mb-4">
+
+        <div>
+            <span class="premium-eyebrow">ADMINISTRATION</span>
+
+            <h1 class="fw-bold mt-2 mb-2">
+                <span class="me-2">🏠</span>
+                Address Change Requests
+            </h1>
+
+            <p class="text-muted mb-0">
+                Review and manage customer address change requests.
+            </p>
+        </div>
+
+        <div>
+            <a asp-controller="AdminDashboard"
+               asp-action="Index"
+               class="btn btn-admin-back">
+                ← Admin Dashboard
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show admin-request-alert"
+             role="alert">
+
+            <strong>Success!</strong>
+            @TempData["Success"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+        </div>
+    }
+
+    <!-- Error Message -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show admin-request-alert"
+             role="alert">
+
+            <strong>Error!</strong>
+            @TempData["Error"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+        </div>
+    }
+
+    <!-- Requests Table Card -->
+    <div class="card admin-request-card">
+
+        <div class="card-header admin-request-card-header">
+            <div>
+                <h5 class="fw-bold mb-1">
+                    Address Requests
+                </h5>
+
+                <p class="mb-0">
+                    Review request details and take action on pending requests.
+                </p>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive admin-request-table-wrapper">
+
+                    <table class="table table-hover align-middle admin-request-table mb-0">
+
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Account Number</th>
+                                <th>Current Address</th>
+                                <th>New Address</th>
+                                <th>Status</th>
+                                <th>Request Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var request in Model)
+                            {
+                                <tr>
+                                    <!-- Request ID -->
+                                    <td>
+                                        <span class="request-id">
+                                            #@request.Id
+                                        </span>
+                                    </td>
+
+                                    <!-- Account Number -->
+                                    <td>
+                                        <span class="request-account-number">
+                                            @(request.BankAccount?.AccountNumber ?? "N/A")
+                                        </span>
+                                    </td>
+
+                                    <!-- Current Address -->
+                                    <td>
+                                        <div class="request-address">
+                                            @request.CurrentAddress
+                                        </div>
+                                    </td>
+
+                                    <!-- New Address -->
+                                    <td>
+                                        <div class="request-address request-new-address">
+                                            @request.NewAddress
+                                        </div>
+                                    </td>
+
+                                    <!-- Request Status -->
+                                    <td>
+                                        @if (request.Status == "Pending")
+                                        {
+                                            <span class="request-status-badge status-pending">
+                                                Pending
+                                            </span>
+                                        }
+                                        else if (request.Status == "Approved")
+                                        {
+                                            <span class="request-status-badge status-approved">
+                                                Approved
+                                            </span>
+                                        }
+                                        else if (request.Status == "Rejected")
+                                        {
+                                            <span class="request-status-badge status-rejected">
+                                                Rejected
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="request-status-badge status-other">
+                                                @request.Status
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <!-- Request Date -->
+                                    <td>
+                                        <span class="request-date">
+                                            @TimeZoneInfo.ConvertTimeBySystemTimeZoneId(
+                                                request.RequestDate,
+                                                "Pakistan Standard Time"
+                                            ).ToString("dd MMM yyyy, hh:mm tt")
+                                        </span>
+                                    </td>
+
+                                    <!-- Existing Approve / Reject Actions -->
+                                    <td>
+                                        @if (request.Status == "Pending")
+                                        {
+                                            <div class="admin-request-actions">
+
+                                                <form asp-controller="AdminDashboard"
+                                                      asp-action="ApproveAddressRequest"
+                                                      method="post"
+                                                      class="d-inline">
+
+                                                    <input type="hidden"
+                                                           name="requestId"
+                                                           value="@request.Id" />
+
+                                                    <button type="submit"
+                                                            class="btn btn-request-approve">
+                                                        ✓ Approve
+                                                    </button>
+
+                                                </form>
+
+                                                <form asp-controller="AdminDashboard"
+                                                      asp-action="RejectAddressRequest"
+                                                      method="post"
+                                                      class="d-inline">
+
+                                                    <input type="hidden"
+                                                           name="requestId"
+                                                           value="@request.Id" />
+
+                                                    <button type="submit"
+                                                            class="btn btn-request-reject">
+                                                        ✕ Reject
+                                                    </button>
+
+                                                </form>
+
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="request-completed">
+                                                ✓ Completed
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <!-- Empty State -->
+                <div class="admin-request-empty-state">
+
+                    <div class="empty-state-icon">
+                        🏠
+                    </div>
+
+                    <h4 class="fw-bold mt-3">
+                        No Address Change Requests
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        There are currently no address change requests to display.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <!-- Security Note -->
+    <div class="admin-request-security-note mt-4">
+        <span class="me-2">🔒</span>
+        Review customer information carefully before approving or rejecting a request.
+    </div>
+
+</div>

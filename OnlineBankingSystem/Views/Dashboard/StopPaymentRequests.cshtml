@@ -1,0 +1,211 @@
+﻿@model List<OnlineBankingSystem.Controllers.StopPaymentRequestViewModel>
+
+@{
+    ViewData["Title"] = "My Stop Payment Requests";
+}
+
+<div class="container py-5">
+
+    <!-- =====================================================
+         PAGE HEADER
+         ===================================================== -->
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
+
+        <div>
+
+            <h1 class="fw-bold">
+                My Stop Payment Requests
+            </h1>
+
+            <p class="text-muted mb-0">
+                View your stop payment request history and status.
+            </p>
+
+        </div>
+
+
+        <!-- Dashboard Button -->
+        <a asp-controller="Dashboard"
+           asp-action="Index"
+           class="btn btn-outline-primary">
+
+            ← Dashboard
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         ERROR MESSAGE
+         ===================================================== -->
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
+
+    <!-- =====================================================
+         REQUEST TABLE
+         ===================================================== -->
+    <div class="card shadow-sm">
+
+        <div class="card-body p-4">
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>
+                                    Request ID
+                                </th>
+
+                                <th>
+                                    Account Number
+                                </th>
+
+                                <th>
+                                    Cheque Number
+                                </th>
+
+                                <th>
+                                    Reason
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Request Date
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            @foreach (var request in Model)
+                            {
+                                <tr>
+
+                                    <!-- Request ID -->
+                                    <td>
+                                        <strong>
+                                            #@request.Id
+                                        </strong>
+                                    </td>
+
+
+                                    <!-- Account Number -->
+                                    <td>
+                                        @request.AccountNumber
+                                    </td>
+
+
+                                    <!-- Cheque Number -->
+                                    <td>
+                                        @request.ChequeNumber
+                                    </td>
+
+
+                                    <!-- Reason -->
+                                    <td>
+                                        @request.Reason
+                                    </td>
+
+
+                                    <!-- Status -->
+                                    <td>
+
+                                        @if (request.Status == "Pending")
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+                                        }
+                                        else if (request.Status == "Approved")
+                                        {
+                                            <span class="badge bg-success">
+                                                Approved
+                                            </span>
+                                        }
+                                        else if (request.Status == "Rejected")
+                                        {
+                                            <span class="badge bg-danger">
+                                                Rejected
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @request.Status
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- Request Date -->
+                                    <td>
+
+                                        @{
+                                            var formattedDate =
+                                                request.RequestDate
+                                                    .ToLocalTime()
+                                                    .ToString(
+                                                        "dd MMM yyyy, hh:mm tt");
+                                        }
+
+                                        @formattedDate
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <!-- =================================================
+                     NO REQUESTS
+                     ================================================= -->
+                <div class="text-center py-5">
+
+                    <div style="font-size:50px;">
+                        🛑
+                    </div>
+
+                    <h4 class="fw-bold mt-3">
+                        No Stop Payment Requests
+                    </h4>
+
+                    <p class="text-muted">
+                        You have not submitted any stop payment
+                        requests yet.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
